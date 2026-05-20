@@ -15,7 +15,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 1. Correr los tests del Frontend
+      # 1. Correr los tests del Frontend (react)
       - name: Build Test Image
         run: docker build -t ingjulianvega/react-test -f ./client/Dockerfile.dev ./client
 
