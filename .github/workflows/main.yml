@@ -52,3 +52,14 @@ jobs:
           docker push ${{ secrets.DOCKER_USERNAME }}/multi-server
           docker push ${{ secrets.DOCKER_USERNAME }}/multi-worker
           docker push ${{ secrets.DOCKER_USERNAME }}/multi-nginx
+      
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Deploy to ECS
+        run: |
+          aws ecs update-service --cluster complex-app-cluster --service complex-app-service --force-new-deployment
