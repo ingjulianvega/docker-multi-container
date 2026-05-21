@@ -62,4 +62,9 @@ jobs:
 
       - name: Deploy to ECS
         run: |
+          # 1. Ejecutar el despliegue
           aws ecs update-service --cluster complex-app-cluster --service complex-app-service --force-new-deployment
+          
+          # 2. Esperar a que el servicio se estabilice
+          echo "Waiting for deployment..."
+          aws ecs wait services-stable --cluster complex-app-cluster --services complex-app-service
